@@ -1,165 +1,145 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1769d2">
 <title>Etüt Rehberim</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <style>
-:root{--bg:#f3f6f4;--k:#fff;--y:#14261f;--a:#1f5c4a;--v:#ffd84d;--c:#cfd9d4}
-.koyu{--bg:#0f1c18;--k:#172a24;--y:#e8f1ed;--a:#2f7a63;--c:#2c443b}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--y)}
-header{background:var(--a);color:#fff;padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:5px solid var(--v)}
-header b{font:700 22px Georgia,serif;margin-right:auto}
-#uyg{display:flex;flex-wrap:wrap;gap:16px;padding:16px}
-nav{flex:1 0 180px;max-height:80vh;overflow:auto}main{flex:999 1 280px;min-width:0}
-nav button{display:block;width:100%;text-align:left;background:none;color:var(--y);border:0}
-nav button.sec{background:var(--v);color:#14261f}
-input,select,textarea,button{font:inherit;padding:8px 10px;border:1px solid var(--c);border-radius:6px;background:var(--k);color:var(--y);max-width:100%}
-button{cursor:pointer;background:var(--a);color:#fff}
-form,.giris{display:grid;gap:8px;background:var(--k);padding:14px;border-radius:8px;margin-bottom:12px}
-.giris{max-width:380px;margin:30px auto}
-.satir{background:var(--k);border-left:4px solid var(--a);padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
-.satir button{margin:6px 6px 0 0;padding:3px 10px}
-a{color:inherit}[hidden]{display:none!important}
-@media print{header,nav,form,button{display:none!important}}
-</style></head><body>
-<header><b>Etüt Rehberim</b><span id="kim"></span><button id="tema">Tema</button><button id="cik" hidden>Çıkış</button></header>
-<div id="giris" class="giris" hidden>
-<input id="ad" placeholder="Ad soyad (kayıt için)"><input id="ep" type="email" placeholder="E-posta"><input id="sf" type="password" placeholder="Şifre">
-<label><input type="checkbox" id="kvkk"> KVKK aydınlatma metnini okudum</label>
-<button id="gir">Giriş yap</button><button id="kayit">Kayıt ol</button><button id="google">Google ile giriş</button><button id="unut">Şifremi unuttum</button></div>
-<div id="uyg" hidden><nav id="menu"></nav><main id="ic"></main></div>
+:root{--blue:#1769d2;--blue2:#0e4fa8;--bg:#f3f6fb;--card:#fff;--text:#17243a;--muted:#718096;--line:#e5ebf3;--green:#159768;--red:#d94b55;--shadow:0 8px 28px #17365d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1200px;margin:auto;padding:22px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2385f5,#1252b1);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 5px 15px #1769d244}.login-shell{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.login-art{padding:8vw;background:linear-gradient(145deg,#0d4da4,#2385ed);color:white;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.login-art:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff30;border-radius:50%;right:-120px;bottom:-140px;box-shadow:0 0 0 50px #ffffff0b,0 0 0 100px #ffffff08}.login-art h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:25px 0 14px}.login-art p{font-size:18px;color:#dceaff;max-width:450px}.login-panel{display:flex;align-items:center;justify-content:center;padding:35px}.login-box{width:min(440px,100%)}.login-box h2{font-size:27px;margin:28px 0 4px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;font-weight:700;color:#40516b}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#6aa5f5;box-shadow:0 0 0 3px #1769d218}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:700}.btn:hover{background:var(--blue2)}.btn.secondary{background:#edf4ff;color:var(--blue)}.btn.ghost{background:#f1f4f8;color:#33445e}.btn.danger{background:#fff0f0;color:var(--red)}.btn.google{background:#fff;color:#334155;border:1px solid var(--line);width:100%;margin-top:10px}.btn.block{width:100%}.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.role-choice{padding:14px 8px;border:1px solid var(--line);border-radius:12px;text-align:center;background:white;font-weight:700}.role-choice.active{border:2px solid var(--blue);background:#f0f6ff;color:var(--blue)}.role-choice span{display:block;font-size:25px}.divider{display:flex;align-items:center;gap:12px;color:#98a3b3;font-size:12px;margin:15px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}.app{min-height:100vh}.topbar{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:5}.top-actions{display:flex;align-items:center;gap:12px}.avatar{width:36px;height:36px;border-radius:50%;background:#e4efff;color:var(--blue);display:grid;place-items:center;font-weight:800}.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 70px)}.sidebar{background:white;border-right:1px solid var(--line);padding:18px 12px}.side-label{font-size:11px;font-weight:800;color:#9aa6b6;padding:13px 12px 6px;text-transform:uppercase;letter-spacing:.08em}.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#52627a;text-decoration:none;font-weight:600;margin:2px 0;cursor:pointer}.nav:hover,.nav.active{background:#edf4ff;color:var(--blue)}.nav .ico{width:22px;text-align:center}.content{padding:26px;min-width:0}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}.page-head h1{font-size:26px;margin:0}.page-head p{margin:4px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat{display:flex;align-items:center;justify-content:space-between}.stat .number{font-size:29px;font-weight:800;margin-top:7px}.stat .bubble{width:43px;height:43px;border-radius:13px;background:#edf4ff;display:grid;place-items:center;font-size:21px}.section-title{font-size:17px;font-weight:800;margin:0 0 13px}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f8faff;color:#68778d;font-size:11px;text-transform:uppercase;letter-spacing:.05em}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800;background:#edf4ff;color:var(--blue)}.pill.green{background:#e8f8f1;color:var(--green)}.pill.red{background:#fff0f0;color:var(--red)}.empty{padding:35px;text-align:center;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-grid .wide{grid-column:1/-1}.notice{padding:12px 14px;border-radius:10px;background:#fff8e7;color:#805d12;font-size:13px;margin:12px 0}.success{background:#eaf8f1;color:#14744e}.modal-back{position:fixed;inset:0;background:#10213c77;z-index:20;display:grid;place-items:center;padding:15px}.modal{background:white;border-radius:16px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #10213c44}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h3{margin:0}.toast{position:fixed;bottom:22px;right:22px;background:#17243a;color:white;padding:12px 17px;border-radius:11px;z-index:40;box-shadow:var(--shadow)}.mobile-menu{display:none}.file-link{color:var(--blue);font-weight:700}.profile-line{display:flex;gap:12px;align-items:center}.profile-line .avatar{width:45px;height:45px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:9px;color:#52627a}.tab.active{background:#edf4ff;border-color:#b9d5fb;color:var(--blue);font-weight:800}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sidebar{display:none;position:fixed;z-index:10;top:70px;bottom:0;width:260px;overflow:auto;box-shadow:10px 0 25px #14243b22}.sidebar.open{display:block}.mobile-menu{display:inline-flex}.content{padding:18px}.login-shell{grid-template-columns:1fr}.login-art{display:none}}
+@media(max-width:560px){.wrap{padding:16px}.grid,.grid.two{grid-template-columns:1fr}.topbar{padding:0 14px}.topbar .brand{font-size:18px}.content{padding:14px}.page-head{display:block}.page-head .actions{margin-top:12px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.role-grid{gap:6px}.role-choice{font-size:12px}.login-panel{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-shell">
+  <section class="login-art">
+    <div class="brand"><div class="logo">✦</div> Etüt Rehberim</div>
+    <h1>Eğitim yolculuğunuz<br>tek bir yerde.</h1>
+    <p>Öğrenci, veli ve kurum arasında güçlü iletişim. Dersler, etütler, ödevler ve gelişim takibi artık çok daha kolay.</p>
+    <div style="margin-top:35px;color:#dceaff">✦ Planla · Öğren · Geliş</div>
+  </section>
+  <section class="login-panel">
+    <div class="login-box">
+      <div class="brand"><div class="logo">✦</div> Etüt Rehberim</div>
+      <h2>Hoş geldiniz</h2><div class="muted">Devam etmek için giriş yapın.</div>
+      <div class="role-grid">
+        <button class="role-choice active" data-role="student"><span>🎒</span>Öğrenci</button>
+        <button class="role-choice" data-role="parent"><span>👨‍👩‍👧</span>Veli</button>
+        <button class="role-choice" data-role="institution"><span>🏫</span>Kurum</button>
+      </div>
+      <form id="loginForm">
+        <div class="field"><label>E-posta</label><input id="loginEmail" type="email" placeholder="ornek@mail.com" required autocomplete="email"></div>
+        <div class="field"><label>Şifre</label><input id="loginPassword" type="password" placeholder="Şifreniz" required autocomplete="current-password"></div>
+        <button class="btn block" type="submit">Giriş Yap</button>
+      </form>
+      <button id="googleBtn" class="btn google">G  Google ile giriş yap</button>
+      <div class="actions" style="justify-content:space-between;margin-top:14px"><button class="btn ghost" id="forgotBtn">Şifremi unuttum</button><button class="btn secondary" id="registerBtn">Hesap oluştur</button></div>
+      <div class="notice">Hesap rolünüz kurum tarafından tanımlanır. İlk kurum yöneticisi hesabı güvenli yönetici kurulumu ile yetkilendirilmelidir.</div>
+      <div id="loginError" class="small" style="color:var(--red);margin-top:8px"></div>
+    </div>
+  </section>
+</div>
+<div id="appScreen" class="app hidden">
+  <header class="topbar">
+    <div class="actions" style="align-items:center"><button class="btn ghost mobile-menu" id="menuBtn">☰</button><div class="brand"><div class="logo">✦</div><span>Etüt Rehberim</span></div></div>
+    <div class="top-actions"><span class="muted small" id="topRole"></span><div class="avatar" id="topAvatar">E</div><button class="btn ghost" id="logoutBtn">Çıkış</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="profile-line" style="padding:8px 10px 16px"><div class="avatar" id="sideAvatar">E</div><div><b id="sideName">Kullanıcı</b><div class="small muted" id="sideEmail"></div></div></div>
+      <div id="navArea"></div>
+    </aside>
+    <main class="content" id="mainContent"></main>
+  </div>
+</div>
+<div id="modalRoot"></div><div id="toastRoot"></div>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import * as A from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import * as D from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const app=initializeApp({apiKey:"AIzaSyDdWCbU0VTmGD0SVwymP1OEMig88bstsM0",authDomain:"etutrehberim.firebaseapp.com",databaseURL:"https://etutrehberim-default-rtdb.firebaseio.com",projectId:"etutrehberim",appId:"1:165864996189:web:535ceb4fb9c0add017bcb4"});
-const auth=A.getAuth(app),db=D.getDatabase(app);
-const $=i=>document.getElementById(i);
-const e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const oku=async p=>(await D.get(D.ref(db,p))).val()||{};
-const yaz=(p,v)=>D.set(D.ref(db,p),v),ekle=(p,v)=>D.push(D.ref(db,p),v),sil=p=>D.remove(D.ref(db,p));
-const hata=x=>alert("İşlem olmadı: "+(x.code||x.message));
-addEventListener("unhandledrejection",x=>hata(x.reason));
-let uid,ben,kisiler={},temizle=()=>{};
-const Y="yonetici",O="ogretmen",S="ogrenci",V="veli",personel=()=>ben.rol==Y||ben.rol==O;
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, get, set, push, update, remove, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
-// [anahtar, başlık, tür, alanlar]
-// G: herkes okur, personel yazar. S: öğrenciye özel kayıt. O: öğrencinin kendi kaydı
-// R: talep. Y: yönetici. T: personel. P: ödeme. M: mesaj
-const M=[
-["duyuru","Duyurular","G","baslik,metin,sinif"],["odev","Sınıf ödevleri","G","ders,baslik,aciklama,sonTarih:date,sinif"],["kisisel","Kişisel ödevler","S","ders,baslik,aciklama,sonTarih:date"],
-["sinav","Sınav sonuçları","S","sinav,tarih:date,ders,dogru:number,yanlis:number,net:number"],["konu","Konu takibi","S","ders,konu,durum"],["program","Ders programı","G","sinif,gun,saat,ders,ogretmen"],
-["ders","Sınıf ve dersler","G","sinif,ders,ogretmen"],["mesaj","Mesajlar","M","metin"],["odeme","Ödemeler","P","aciklama,tutar:number,sonTarih:date,durum"],
-["yemek","Yemek menüsü","G","tarih:date,menu"],["servis","Servis takibi","G","guzergah,saat,sofor,telefon"],["materyal","Ders notları","G","ders,baslik,link:url,sinif"],["video","Video dersler","G","ders,baslik,link:url,sinif"],
-["etkinlik","Etkinlik takvimi","G","baslik,tarih:date,yer"],["deneme","Deneme takvimi","G","sinav,tarih:date,saat,sinif"],["toplanti","Veli toplantıları","G","tarih:date,saat,konu,sinif"],
-["sss","Sık sorulanlar","G","soru,cevap"],["rehber","Telefon rehberi","G","ad,gorev,telefon"],["kayip","Kayıp eşya","G","esya,yer,tarih:date"],["kitaplik","Kütüphane","G","kitap,yazar,durum"],["anket","Anketler","G","soru,secenekler"],
-["anketc","Anket cevapları","R","soru,cevabim"],["izin","İzin talepleri","R","baslangic:date,bitis:date,sebep"],["sikayet","Öneri ve şikayet","R","konu,metin"],["randevu","Rehberlik randevusu","R","tarih:date,saat,konu"],["soru","Soru sor","R","ders,soru"],
-["not","Öğretmen notları","S","tarih:date,degerlendirme"],["hedef","Hedeflerim","O","okul,bolum,hedefNet:number"],["calisma","Çalışma kaydı","O","tarih:date,ders,dakika:number"],["kitap","Okuduğum kitaplar","O","kitap,sayfa:number,tarih:date"],["plan","Çalışma planım","O","gun,ders,yapilacak"],["yanlis","Yanlış soru defteri","O","ders,konu,kaynak,aciklama"],
-["gider","Gider takibi","Y","aciklama,tutar:number,tarih:date"],["envanter","Envanter","Y","esya,adet:number,yer"],["aday","Aday öğrenciler","Y","ad,telefon,sinif,durum"],["pizin","Personel izinleri","Y","ad,baslangic:date,bitis:date"],
-["rnot","Rehberlik notları","T","ogrenci,tarih:date,not"],["defter","Ders defteri","T","tarih:date,sinif,ders,islenenKonu"]];
-
-const gorur=t=>t=="Y"?ben.rol==Y:t=="T"?personel():t=="P"?ben.rol!=O:t=="R"||t=="G"||ben.rol==Y||ben.rol!=O||"SOM".includes(t);
-const yazar=t=>t=="G"||t=="S"?personel():t=="O"?ben.rol==S:t=="P"||t=="Y"?ben.rol==Y:true;
-const ogrenciler=()=>Object.entries(kisiler).filter(([,k])=>k.rol==S);
-const secici=()=>`<select id="kimin">${ogrenciler().map(([i,k])=>`<option value="${i}">${e(k.ad)}</option>`).join("")}</select>`;
-
-function modul([m,baslik,t,alan]){
- const kisili="SOPM".includes(t)&&ben.rol!=S&&ben.rol!=V;
- $("ic").innerHTML=`<h2>${baslik}</h2>${kisili?secici():""}${yazar(t)?`<form id="f">${alan.split(",").map(a=>{const[n,tip]=a.split(":");return`<input name="${n}" type="${tip||"text"}" placeholder="${n}" aria-label="${n}" ${tip=="date"?"":""} ${n=="sinif"?"":"required"}>`}).join("")}<button>Kaydet</button></form>`:""}<input id="ara" placeholder="Ara"> <button id="csv">Excel'e aktar (CSV)</button> <button id="yazdir">Yazdır</button><div id="grafik"></div><div id="liste"></div>`;
- let veri=[],kapat=()=>{};
- const sahip=()=>kisili?$("kimin").value:ben.rol==V?ben.cocuk:uid;
- const yol=()=>t=="G"||t=="Y"||t=="T"?`d/${t}/${m}`:`d/${t}/${m}/${sahip()}`;
- const ciz=()=>{
-  const q=$("ara").value.toLocaleLowerCase("tr");
-  $("liste").innerHTML=veri.filter(([,v])=>JSON.stringify(v).toLocaleLowerCase("tr").includes(q)).map(([i,v,p])=>`<div class="satir">${Object.entries(v).filter(([k])=>k!="from").map(([k,x])=>`<div><b>${e(k)}:</b> ${k=="link"&&/^https?:\/\//.test(x)?`<a href="${e(x)}" target="_blank" rel="noopener">aç</a>`:e(x)}</div>`).join("")}
-  ${yazar(t)&&t!="M"?`<button data-sil="${p}/${i}">Sil</button>`:""}${t=="R"&&personel()?`<button data-cevap="${p}/${i}">Cevapla</button>`:""}${m=="odev"&&ben.rol==S?`<button data-bitti="${i}">Tamamlandı</button>`:""}${m=="odev"&&personel()?`<button data-kim="${i}">Kim yaptı?</button>`:""}</div>`).join("")||"<p>Henüz kayıt yok.</p>";
-  if(m=="sinav"&&veri.length>1){const n=veri.map(([,v])=>+v.net),mx=Math.max(...n,1);$("grafik").innerHTML=`<p>Net grafiği</p><svg viewBox="0 -5 300 110" width="100%"><polyline fill="none" stroke="#1f5c4a" stroke-width="3" points="${n.map((x,i)=>i*300/(n.length-1)+","+(100-x/mx*100)).join(" ")}"/></svg>`}
- };
- const dinle=()=>{kapat();if(t!="G"&&!sahip()){$("liste").textContent="Bağlı öğrenci yok.";return}
-  // Personel, taleplerde herkesin kaydını görür
-  const tum=t=="R"&&personel();
-  kapat=D.onValue(D.ref(db,tum?`d/R/${m}`:yol()),s=>{const x=s.val()||{};
-   veri=tum?Object.entries(x).flatMap(([u,l])=>Object.entries(l).map(([i,v])=>[i,{kisi:kisiler[u]?.ad||u,...v},`d/R/${m}/${u}`])):Object.entries(x).map(([i,v])=>[i,v,yol()]);
-   if(t=="G"&&!personel())veri=veri.filter(([,v])=>!v.sinif||v.sinif==(ben.sinif||""));
-   if(m=="sinav")veri.sort((a,b)=>a[1].tarih.localeCompare(b[1].tarih));ciz()},hata)};
- temizle=()=>kapat();
- if(kisili)$("kimin").onchange=dinle;
- if($("f"))$("f").onsubmit=async v=>{v.preventDefault();const o=Object.fromEntries(new FormData(v.target));if(t=="M"){o.from=uid;o.gonderen=ben.ad}await ekle(yol(),o);v.target.reset()};
- $("ara").oninput=ciz;$("yazdir").onclick=()=>print();
- $("csv").onclick=()=>{const k=alan.split(",").map(a=>a.split(":")[0]),h=x=>{x=String(x??"");if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[k,...veri.map(([,v])=>k.map(n=>v[n]))].map(r=>r.map(h).join(";")).join("\n")],{type:"text/csv"}));a.download=m+".csv";a.click()};
- $("liste").onclick=async v=>{const d=v.target.dataset;
-  if(d.sil&&confirm("Silinsin mi?"))await sil(d.sil);
-  if(d.cevap){const c=prompt("Cevabın:");if(c)await D.update(D.ref(db,d.cevap),{yanit:c})}
-  if(d.bitti){await yaz(`d/O/bitti/${uid}/${d.bitti}`,true);v.target.textContent="Yapıldı ✓"}
-  if(d.kim){const x=await oku("d/O/bitti");alert(ogrenciler().filter(([i])=>x[i]?.[d.kim]).map(([,k])=>k.ad).join(", ")||"Henüz kimse")}
-  if(m=="odev"&&ben.rol==V&&!d.sil)return};
- dinle();
- if(m=="odev"&&ben.rol==V)oku("d/O/bitti/"+ben.cocuk).then(x=>$("grafik").textContent="Çocuğunuzun tamamladığı ödev sayısı: "+Object.keys(x).length);
-}
-
-async function yoklama(){
- if(!personel()){const x=await oku("d/S/yoklama/"+(ben.rol==V?ben.cocuk:uid));$("ic").innerHTML="<h2>Yoklama geçmişi</h2>"+Object.entries(x).reverse().map(([t,v])=>`<div class="satir">${e(t)}: ${e(v.durum)}</div>`).join("");return}
- const bugun=new Date().toLocaleDateString("sv");
- $("ic").innerHTML=`<h2>Yoklama</h2><input id="t" type="date" value="${bugun}"> <button id="qr">QR okut</button><div id="kam"></div>`+ogrenciler().map(([i,k])=>`<div class="satir">${e(k.ad)} ${e(k.sinif)} <select data-u="${i}"><option value="">Seç</option><option>geldi</option><option>gelmedi</option><option>gec</option></select></div>`).join("");
- const kaydet=(u,d)=>yaz(`d/S/yoklama/${u}/${$("t").value}`,{durum:d});
- const doldur=async()=>{for(const s of $("ic").querySelectorAll("[data-u]"))s.value=(await oku(`d/S/yoklama/${s.dataset.u}/${$("t").value}`)).durum||""};
- $("t").onchange=doldur;doldur();
- $("ic").querySelectorAll("[data-u]").forEach(s=>s.onchange=()=>s.value&&kaydet(s.dataset.u,s.value));
- $("qr").onclick=()=>{const c=new Html5Qrcode("kam");temizle=()=>c.isScanning&&c.stop();let son;c.start({facingMode:"environment"},{fps:5,qrbox:220},async u=>{if(u!=son&&kisiler[u]?.rol==S){son=u;await kaydet(u,"geldi");doldur();alert(kisiler[u].ad+" geldi")}}).catch(hata)};
-}
-
-function etut(){
- $("ic").innerHTML=`<h2>Etüt randevuları</h2>${personel()?`<form id="f"><input name="ders" placeholder="Ders" required><input name="tarih" type="date" required><input name="saat" type="time" required><input name="kontenjan" type="number" min="1" placeholder="Kontenjan" required><button>Etüt aç</button></form>`:""}<div id="liste"></div>`;
- let slot={},al={};
- const ben2=ben.rol==V?ben.cocuk:uid;
- const ciz=()=>$("liste").innerHTML=Object.entries(slot).map(([i,s])=>{const l=Object.keys(al[i]||{});return`<div class="satir">${e(s.ders)}, ${e(s.tarih)} ${e(s.saat)} (${l.length}/${e(s.kontenjan)})<div>${personel()?l.map(u=>e(kisiler[u]?.ad)).join(", "):l.includes(ben2)?"Randevu alındı":""}</div>${ben.rol==S?(l.includes(uid)?`<button data-iptal="${i}">İptal et</button>`:l.length<s.kontenjan?`<button data-al="${i}">Etüt al</button>`:"Dolu"):""}</div>`}).join("")||"<p>Açık etüt yok.</p>";
- const a=D.onValue(D.ref(db,"d/G/etut"),s=>{slot=s.val()||{};ciz()}),b=D.onValue(D.ref(db,"randevular"),s=>{al=s.val()||{};ciz()});
- temizle=()=>{a();b()};
- if($("f"))$("f").onsubmit=async v=>{v.preventDefault();await ekle("d/G/etut",Object.fromEntries(new FormData(v.target)));v.target.reset()};
- $("liste").onclick=async v=>{const{al:x,iptal:y}=v.target.dataset;if(x)await yaz(`randevular/${x}/${uid}`,true);if(y)await sil(`randevular/${y}/${uid}`)};
-}
-
-function kullanici(){
- $("ic").innerHTML="<h2>Kullanıcılar</h2><p>Veliyi bağlamak için öğrenciyi seçip kaydet.</p>"+Object.entries(kisiler).map(([i,k])=>`<form data-u="${i}"><b>${e(k.ad)} (${e(k.email)})</b><select name="rol">${["bekliyor",S,V,O,Y].map(r=>`<option ${r==k.rol?"selected":""}>${r}</option>`).join("")}</select><input name="sinif" placeholder="Sınıf" value="${e(k.sinif)}"><select name="cocuk"><option value="">Veliyse çocuğu</option>${ogrenciler().map(([u,o])=>`<option value="${u}" ${u==k.cocuk?"selected":""}>${e(o.ad)}</option>`).join("")}</select><label><input type="checkbox" name="onay" ${k.onay?"checked":""}> Onaylı</label><button>Kaydet</button></form>`).join("");
- $("ic").querySelectorAll("form").forEach(f=>f.onsubmit=async v=>{v.preventDefault();const o=Object.fromEntries(new FormData(f));o.onay=!!o.onay;await D.update(D.ref(db,"users/"+f.dataset.u),o);kisiler=await oku("users");kullanici()});
-}
-
-function pomodoro(){
- $("ic").innerHTML=`<h2>Pomodoro</h2><h1 id="s">25:00</h1><button id="b">Başlat</button>`;
- let z;temizle=()=>clearInterval(z);
- $("b").onclick=()=>{clearInterval(z);const son=Date.now()+15e5;z=setInterval(()=>{const k=Math.max(0,Math.ceil((son-Date.now())/1000));$("s").textContent=Math.floor(k/60)+":"+String(k%60).padStart(2,"0");if(!k){clearInterval(z);alert("Mola zamanı!")}},500)};
-}
-function sayac(){
- $("ic").innerHTML=`<h2>Sınava geri sayım</h2><input type="date" id="t"><h1 id="s"></h1>`;
- const h=()=>{if($("t").value)$("s").textContent=Math.ceil((new Date($("t").value+"T00:00")-Date.now())/864e5)+" gün kaldı";localStorage.sinavT=$("t").value};
- $("t").value=localStorage.sinavT||"";$("t").onchange=h;h();
-}
-
-function menu(){
- const l=[["Yoklama",yoklama],["Etüt",etut],...M.filter(x=>gorur(x[2])).map(x=>[x[1],()=>modul(x)]),["Pomodoro",pomodoro],["Geri sayım",sayac]];
- if(ben.rol==Y)l.unshift(["Kullanıcılar",kullanici]);
- if(ben.rol==S)l.push(["QR kodum",()=>{$("ic").innerHTML='<h2>QR kodum</h2><div id="q" style="background:#fff;padding:12px;width:max-content"></div>';new QRCode($("q"),uid)}]);
- $("menu").innerHTML="";
- l.forEach(([ad,f])=>{const b=document.createElement("button");b.textContent=ad;b.onclick=()=>{temizle();temizle=()=>{};$("menu").querySelector(".sec")?.classList.remove("sec");b.className="sec";f()};$("menu").append(b)});
- $("menu").firstChild.click();
-}
-
-A.onAuthStateChanged(auth,async u=>{
- temizle();$("giris").hidden=!!u;$("cik").hidden=!u;$("uyg").hidden=true;$("kim").textContent="";
- if(!u)return;uid=u.uid;
- ben=await oku("users/"+uid);
- if(!ben.rol){await new Promise(r=>setTimeout(r,1500));ben=await oku("users/"+uid)}
- if(!ben.rol){ben={ad:u.displayName||$("ad").value||u.email,email:u.email,rol:"bekliyor",onay:false};await yaz("users/"+uid,ben)}
- $("kim").textContent=ben.ad;
- if(!ben.onay){$("uyg").hidden=false;$("menu").innerHTML="";$("ic").textContent="Hesabın yönetici onayı bekliyor. Onaydan sonra sayfayı yenile.";return}
- kisiler=personel()?await oku("users"):{};$("uyg").hidden=false;menu();
-});
-const dene=f=>()=>f().catch(hata),izin=()=>{if(!$("kvkk").checked)throw{message:"KVKK kutusunu işaretle"}};
-$("gir").onclick=dene(()=>A.signInWithEmailAndPassword(auth,$("ep").value,$("sf").value));
-$("kayit").onclick=dene(async()=>{izin();await A.createUserWithEmailAndPassword(auth,$("ep").value,$("sf").value)});
-$("google").onclick=dene(async()=>{izin();await A.signInWithPopup(auth,new A.GoogleAuthProvider())});
-$("unut").onclick=dene(async()=>{await A.sendPasswordResetEmail(auth,$("ep").value);alert("E-postanı kontrol et")});
-$("cik").onclick=()=>A.signOut(auth).then(()=>location.reload());
-$("tema").onclick=()=>{localStorage.koyu=document.body.classList.toggle("koyu")?1:""};
-if(localStorage.koyu)document.body.classList.add("koyu");
-</script></body></html>
+const firebaseConfig = {
+ apiKey:"AIzaSyDdWCbU0VTmGD0SVwymP1OEMig88bstsM0",
+ authDomain:"etutrehberim.firebaseapp.com",
+ databaseURL:"https://etutrehberim-default-rtdb.firebaseio.com",
+ projectId:"etutrehberim",
+ storageBucket:"etutrehberim.firebasestorage.app",
+ messagingSenderId:"165864996189",
+ appId:"1:165864996189:web:535ceb4fb9c0add017bcb4",
+ measurementId:"G-0XV178BMK0"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getDatabase(app), storage=getStorage(app);
+const $=id=>document.getElementById(id);
+let currentUser=null, profile=null, selectedRole="student", activePage="dashboard", liveUnsub=[];
+const roleNames={student:"Öğrenci",parent:"Veli",institution:"Kurum",teacher:"Öğretmen"};
+const menus={
+ student:[["Genel","dashboard","🏠","Genel Bakış"],["Eğitim","schedule","📅","Ders Programı"],["Eğitim","lessons","📘","Dersler ve Konular"],["Eğitim","homework","📝","Ödevler"],["Eğitim","exams","📊","Sınavlar"],["Eğitim","study","⏱️","Çalışma Takibi"],["Eğitim","tutoring","🧑‍🏫","Etütler"],["Planlama","agenda","🗓️","Ajanda"],["Planlama","materials","📚","Materyaller"],["Takip","attendance","📍","Devamsızlıklar"],["Takip","observations","👀","Gözlemler"],["Takip","reports","📈","Gelişim Raporu"],["İletişim","announcements","📢","Duyurular"],["İletişim","messages","💬","Mesajlar"],["Hesap","profile","👤","Profil"]],
+ parent:[["Genel","dashboard","🏠","Genel Bakış"],["Eğitim","schedule","📅","Ders Programı"],["Eğitim","homework","📝","Ödevler"],["Eğitim","exams","📊","Sınavlar ve Sonuçlar"],["Eğitim","tutoring","🧑‍🏫","Etütler"],["Planlama","agenda","🗓️","Ajanda"],["Takip","attendance","📍","Devamsızlıklar"],["Takip","observations","👀","Gözlemler"],["Takip","reports","📈","Gelişim Raporu"],["Takip","goals","🎯","Hedefler"],["İletişim","announcements","📢","Duyurular"],["İletişim","messages","💬","Mesajlar"],["İletişim","meetings","🤝","Görüşme Talebi"],["Hesap","profile","👤","Profil"]],
+ teacher:[["Genel","dashboard","🏠","Genel Bakış"],["Eğitim","schedule","📅","Ders Programı"],["Eğitim","homework","📝","Ödev Yönetimi"],["Eğitim","exams","📊","Sınavlar"],["Eğitim","tutoring","🧑‍🏫","Etüt Yönetimi"],["Takip","attendance","📍","Yoklama"],["Takip","observations","👀","Öğrenci Gözlemleri"],["Takip","reports","📈","Gelişim Raporu"],["İletişim","announcements","📢","Duyurular"],["İletişim","messages","💬","Mesajlar"],["İletişim","meetings","🤝","Görüşmeler"],["Hesap","profile","👤","Profil"]],
+ institution:[["Genel","dashboard","🏠","Genel Bakış"],["Yönetim","students","🎒","Öğrenciler"],["Yönetim","parents","👨‍👩‍👧","Veliler"],["Yönetim","teachers","🧑‍🏫","Öğretmenler"],["Yönetim","classes","🏫","Sınıflar"],["Yönetim","staff","🧑‍💼","Personel"],["Eğitim","schedule","📅","Ders Programı"],["Eğitim","lessons","📘","Dersler ve Konular"],["Eğitim","homework","📝","Ödevler"],["Eğitim","exams","📊","Sınavlar"],["Eğitim","tutoring","🧑‍🏫","Etüt Yönetimi"],["Takip","attendance","📍","Yoklama ve Devamsızlık"],["Takip","observations","👀","Gözlemler"],["Takip","reports","📈","Raporlama"],["İletişim","announcements","📢","Duyurular"],["İletişim","messages","💬","Mesajlar"],["İletişim","meetings","🤝","Veli Görüşmeleri"],["Finans","payments","💳","Ücret ve Ödemeler"],["Sistem","settings","⚙️","Kurum Ayarları"],["Sistem","profile","👤","Hesap Profili"]]
+};
+const titles={dashboard:"Genel Bakış",schedule:"Ders Programı",lessons:"Dersler ve Konular",homework:"Ödevler",exams:"Sınavlar",study:"Çalışma Takibi",tutoring:"Etüt Alma-Verme",agenda:"Akıllı Ajanda",materials:"Ders Materyalleri",attendance:"Yoklama ve Devamsızlık",observations:"Öğrenci Gözlemleri",reports:"Gelişim Raporları",goals:"Hedef Takibi",announcements:"Duyurular",messages:"Mesajlaşma",meetings:"Veli Görüşmeleri",students:"Öğrenci Yönetimi",parents:"Veli Yönetimi",teachers:"Öğretmen Yönetimi",classes:"Sınıf Yönetimi",staff:"Personel Yönetimi",payments:"Ücret ve Ödeme Takibi",settings:"Kurum Ayarları",profile:"Profilim"};
+const paths={schedule:"schedules",lessons:"lessons",homework:"homeworks",exams:"exams",tutoring:"tutoring",agenda:"agenda",materials:"materials",attendance:"attendance",observations:"observations",announcements:"announcements",messages:"messages",meetings:"meetings",students:"users",parents:"users",teachers:"users",classes:"classes",staff:"staff",payments:"payments",goals:"goals",study:"study_logs"};
+function toast(s){$("toastRoot").innerHTML=`<div class="toast">${esc(s)}</div>`;setTimeout(()=>$("toastRoot").innerHTML="",3000)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateNow(){return new Date().toISOString().slice(0,10)}
+function niceDate(v){if(!v)return "—";try{return new Date(v+"T00:00:00").toLocaleDateString("tr-TR")}catch{return v}}
+function roleLabel(r){return roleNames[r]||r||"Kullanıcı"}
+function showError(s){$("loginError").textContent=s}
+document.querySelectorAll(".role-choice").forEach(b=>b.addEventListener("click",()=>{selectedRole=b.dataset.role;document.querySelectorAll(".role-choice").forEach(x=>x.classList.toggle("active",x===b))}));
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();showError("");try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}catch(err){showError(friendly(err))}});
+$("googleBtn").onclick=async()=>{showError("");try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){showError(friendly(e))}};
+$("forgotBtn").onclick=async()=>{const email=$("loginEmail").value.trim();if(!email)return showError("Önce e-posta adresinizi yazın.");try{await sendPasswordResetEmail(auth,email);toast("Şifre sıfırlama bağlantısı gönderildi.")}catch(e){showError(friendly(e))}};
+$("registerBtn").onclick=async()=>{const email=$("loginEmail").value.trim(),pass=$("loginPassword").value;if(!email||pass.length<6)return showError("E-posta girin ve en az 6 karakterli şifre yazın.");try{const cred=await createUserWithEmailAndPassword(auth,email,pass);await set(ref(db,`users/${cred.user.uid}`),{uid:cred.user.uid,email,role:"pending",requestedRole:selectedRole,displayName:email.split("@")[0],createdAt:Date.now(),active:false});await signOut(auth);showError("Hesabınız oluşturuldu. Kurum yöneticisinin hesabınızı onaylaması gerekiyor.")}catch(e){showError(friendly(e))}};
+function friendly(e){const m=e?.code||"";return ({ "auth/invalid-credential":"E-posta veya şifre hatalı.","auth/email-already-in-use":"Bu e-posta zaten kayıtlı.","auth/weak-password":"Şifre en az 6 karakter olmalı.","auth/popup-closed-by-user":"Google giriş penceresi kapatıldı.","auth/unauthorized-domain":"Firebase Authentication ayarlarından bu alan adını yetkilendirin.","PERMISSION_DENIED":"Veritabanı izni reddedildi. Firebase Rules ayarlarını kontrol edin."})[m]||e.message||"Bir hata oluştu."}
+onAuthStateChanged(auth,async user=>{if(!user){currentUser=null;profile=null;$("loginScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");liveUnsub.forEach(f=>f());liveUnsub=[];return}currentUser=user;try{const snap=await get(ref(db,`users/${user.uid}`));if(!snap.exists()){profile={uid:user.uid,email:user.email,displayName:user.displayName||user.email.split("@")[0],role:"pending",active:false};await set(ref(db,`users/${user.uid}`),profile)}else profile=snap.val();if(profile.role==="pending"||profile.active===false){await signOut(auth);showError("Hesabınız henüz kurum tarafından etkinleştirilmedi. Kurum yöneticinizle iletişime geçin.");return}if(!roleNames[profile.role]){await signOut(auth);showError("Hesap rolü tanımlı değil.");return}openApp()}catch(e){await signOut(auth);showError("Profil bilgisi okunamadı: "+friendly(e))}});
+function openApp(){$("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("topRole").textContent=roleLabel(profile.role);$("sideName").textContent=profile.displayName||currentUser.email;$("sideEmail").textContent=currentUser.email;$("topAvatar").textContent=$("sideAvatar").textContent=(profile.displayName||"E").slice(0,1).toUpperCase();buildNav();renderPage("dashboard")}
+function buildNav(){let last="";$("navArea").innerHTML=(menus[profile.role]||[]).map(([group,id,ico,name])=>{let head=group!==last?`<div class="side-label">${esc(group)}</div>`:"";last=group;return `${head}<div class="nav ${activePage===id?"active":""}" data-page="${id}"><span class="ico">${ico}</span>${name}</div>`}).join("");$("navArea").querySelectorAll(".nav").forEach(n=>n.onclick=()=>{activePage=n.dataset.page;buildNav();renderPage(activePage);$("sidebar").classList.remove("open")})}
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+$("logoutBtn").onclick=()=>signOut(auth);
+function pageHead(id,desc=""){return `<div class="page-head"><div><h1>${titles[id]||"Etüt Rehberim"}</h1><p>${desc||"Eğitim sürecinizi kolayca yönetin."}</p></div>${canManage()&&["homework","exams","schedule","lessons","tutoring","announcements","observations","meetings","students","teachers","classes","staff","payments","materials","agenda","goals"].includes(id)?`<button class="btn" onclick="openCreate('${id}')">＋ Yeni Ekle</button>`:""}</div>`}
+function canManage(){return ["institution","teacher"].includes(profile.role)}
+function renderPage(id){activePage=id;const root=$("mainContent");root.innerHTML=pageHead(id)+`<div id="pageBody"><div class="empty">Yükleniyor…</div></div>`;if(id==="dashboard")return renderDashboard();if(id==="profile")return renderProfile();if(id==="settings")return renderSettings();if(id==="reports")return renderReports();if(id==="study")return renderStudy();if(id==="students"||id==="parents"||id==="teachers")return renderUsers(id);if(id==="classes"||id==="staff"||id==="payments")return renderList(id);if(id==="messages")return renderMessages();if(id==="attendance")return renderAttendance();if(id==="tutoring")return renderTutoring();if(id==="homework"||id==="exams"||id==="schedule"||id==="lessons"||id==="agenda"||id==="materials"||id==="observations"||id==="announcements"||id==="meetings"||id==="goals")return renderList(id);renderDashboard()}
+async function readData(path){const s=await get(ref(db,path));return s.exists()?s.val():{}}
+function itemsFrom(obj){return Object.entries(obj||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(b.createdAt||b.date||0)-(a.createdAt||a.date||0))}
+async function renderDashboard(){const body=$("pageBody");let counts={};if(profile.role==="institution"){for(const k of ["students","teachers","classes","announcements"])counts[k]=Object.keys(await readData(k)).length}else{for(const k of ["homeworks","exams","announcements","tutoring"])counts[k]=Object.keys(await readData(k)).length}
+const cards=profile.role==="institution"?[["Öğrenciler",counts.students,"🎒"],["Öğretmenler",counts.teachers,"🧑‍🏫"],["Sınıflar",counts.classes,"🏫"],["Duyurular",counts.announcements,"📢"]]:[["Ödevler",counts.homeworks,"📝"],["Sınavlar",counts.exams,"📊"],["Duyurular",counts.announcements,"📢"],["Etütler",counts.tutoring,"🧑‍🏫"]];
+body.innerHTML=`<div class="grid">${cards.map(c=>`<div class="card stat"><div><div class="muted">${c[0]}</div><div class="number">${c[1]}</div></div><div class="bubble">${c[2]}</div></div>`).join("")}</div><div class="grid two" style="margin-top:16px"><div class="card"><h3 class="section-title">Hızlı Erişim</h3><div class="actions">${(menus[profile.role]||[]).slice(1,7).map(m=>`<button class="btn secondary" onclick="go('${m[1]}')">${m[2]} ${m[3]}</button>`).join("")}</div></div><div class="card"><h3 class="section-title">Hesap Bilgileri</h3><div class="profile-line"><div class="avatar">${esc((profile.displayName||"E")[0].toUpperCase())}</div><div><b>${esc(profile.displayName||"Kullanıcı")}</b><div class="muted small">${esc(currentUser.email)}</div><span class="pill">${roleLabel(profile.role)}</span></div></div><p class="muted small" style="margin-top:15px">Kurumunuzun paylaştığı güncel duyuru ve eğitim içeriklerini sol menüden takip edebilirsiniz.</p></div></div><div class="card" style="margin-top:16px"><h3 class="section-title">Son Duyurular</h3><div id="recentAnnouncements" class="muted">Yükleniyor…</div></div>`;
+const anns=itemsFrom(await readData("announcements")).slice(0,4);$("recentAnnouncements").innerHTML=anns.length?anns.map(a=>`<p><b>${esc(a.title||"Duyuru")}</b> <span class="muted small">${niceDate(a.date)}</span><br><span class="muted">${esc(a.description||"")}</span></p>`).join(""):'Henüz duyuru bulunmuyor.'}
+window.go=id=>{activePage=id;buildNav();renderPage(id)};
+async function renderList(id){const body=$("pageBody"),path=paths[id];const rows=itemsFrom(await readData(path));let filtered=rows;if(["students","parents","teachers"].includes(id))filtered=rows.filter(x=>x.role===id.slice(0,-1)||x.role===(id==="students"?"student":id==="parents"?"parent":"teacher"));if(["announcements","materials"].includes(id)){}body.innerHTML=`<div class="card" style="margin-bottom:14px"><input class="search" id="filterInput" placeholder="Listede ara…"></div><div class="table-wrap"><table><thead><tr>${tableHeaders(id)}</tr></thead><tbody id="rowsBody">${tableRows(id,filtered)}</tbody></table></div>`;$("filterInput").oninput=e=>{const q=e.target.value.toLocaleLowerCase("tr");$("rowsBody").innerHTML=tableRows(id,filtered.filter(x=>JSON.stringify(x).toLocaleLowerCase("tr").includes(q)))}}
+function tableHeaders(id){const map={homework:"Başlık|Ders|Son Tarih|Durum",exams:"Sınav|Ders|Tarih|Tür",schedule:"Ders|Gün|Saat|Sınıf",lessons:"Ders|Konu|Açıklama|Tarih",agenda:"Görev|Tarih|Saat|Durum",materials:"Materyal|Ders|Dosya|Tarih",observations:"Öğrenci|Gözlem|Tarih|Öğretmen",announcements:"Duyuru|Açıklama|Tarih|Hedef",meetings:"Talep|Veli/Öğrenci|Tarih|Durum",goals:"Hedef|Açıklama|Bitiş|Durum",classes:"Sınıf|Seviye|Açıklama|Tarih",staff:"Personel|Görev|E-posta|Tarih",payments:"Öğrenci|Tutar|Vade|Durum",students:"Ad Soyad|E-posta|Rol|Durum",parents:"Ad Soyad|E-posta|Rol|Durum",teachers:"Ad Soyad|E-posta|Rol|Durum"};return (map[id]||"Başlık|Açıklama|Tarih|Durum").split("|").map(x=>`<th>${x}</th>`).join("")+"<th>İşlem</th>"}
+function tableRows(id,rows){if(!rows.length)return `<tr><td colspan="5"><div class="empty">Henüz kayıt yok.</div></td></tr>`;return rows.map(x=>{let vals;switch(id){case"homework":vals=[x.title,x.subject,x.dueDate,x.status||"Yeni"];break;case"exams":vals=[x.title,x.subject,x.date,x.type];break;case"schedule":vals=[x.subject,x.day,x.time,x.className];break;case"lessons":vals=[x.subject,x.topic,x.description,x.date];break;case"agenda":vals=[x.title,x.date,x.time,x.status];break;case"materials":vals=[x.title,x.subject,x.fileName||"Dosya",x.date];break;case"observations":vals=[x.studentName,x.description,x.date,x.teacherName];break;case"announcements":vals=[x.title,x.description,x.date,x.target||"Herkes"];break;case"meetings":vals=[x.title,x.requesterName,x.date,x.status||"Bekliyor"];break;case"goals":vals=[x.title,x.description,x.dueDate,x.status];break;case"classes":vals=[x.name,x.level,x.description,x.createdAt?niceDate(new Date(x.createdAt).toISOString().slice(0,10)):"—"];break;case"staff":vals=[x.name,x.position,x.email,x.createdAt?niceDate(new Date(x.createdAt).toISOString().slice(0,10)):"—"];break;case"payments":vals=[x.studentName,x.amount,x.dueDate,x.status];break;default:vals=[x.displayName,x.email,roleLabel(x.role),x.active?"Aktif":"Pasif"]}return `<tr>${vals.map(v=>`<td>${esc(v||"—")}</td>`).join("")}<td>${canManage()?`<button class="btn danger" style="padding:5px 9px" onclick="deleteItem('${paths[id]}','${x.id}')">Sil</button>`:"—"}</td></tr>`}).join("")}
+window.deleteItem=async(path,id)=>{if(!confirm("Bu kaydı silmek istediğinize emin misiniz?"))return;try{await remove(ref(db,`${path}/${id}`));toast("Kayıt silindi.");renderPage(activePage)}catch(e){toast(friendly(e))}};
+window.openCreate=id=>openCreate(id);
+function openCreate(id){const forms={
+homework:[["title","Ödev başlığı","text",1],["subject","Ders","text"],["description","Açıklama","textarea"],["dueDate","Son teslim tarihi","date"],["target","Hedef sınıf / öğrenci","text"]],
+exams:[["title","Sınav adı","text",1],["subject","Ders","text"],["type","Sınav türü","select",0,"Deneme,Yazılı,Quiz"],["date","Sınav tarihi","date"],["description","Açıklama","textarea"]],
+schedule:[["subject","Ders","text",1],["day","Gün","select",0,"Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar"],["time","Saat","text"],["className","Sınıf","text"]],
+lessons:[["subject","Ders","text",1],["topic","Konu","text"],["description","Açıklama","textarea"],["date","Tarih","date"]],
+agenda:[["title","Görev","text",1],["date","Tarih","date"],["time","Saat","text"],["description","Not","textarea"]],
+materials:[["title","Materyal adı","text",1],["subject","Ders","text"],["description","Açıklama","textarea"],["file","Dosya (PDF/fotoğraf)","file"]],
+observations:[["studentName","Öğrenci adı","text",1],["description","Gözlem notu","textarea"],["date","Tarih","date"],["teacherName","Öğretmen","text"]],
+announcements:[["title","Duyuru başlığı","text",1],["description","Duyuru metni","textarea"],["date","Yayın tarihi","date"],["target","Hedef kitle","select",0,"Herkes,Öğrenciler,Veliler,Öğretmenler"]],
+meetings:[["title","Görüşme konusu","text",1],["requesterName","Veli / öğrenci adı","text"],["date","Talep edilen tarih","date"],["description","Açıklama","textarea"]],
+goals:[["title","Hedef","text",1],["description","Açıklama","textarea"],["dueDate","Bitiş tarihi","date"],["status","Durum","select",0,"Devam ediyor,Tamamlandı"]],
+classes:[["name","Sınıf adı","text",1],["level","Seviye","text"],["description","Açıklama","textarea"]],
+staff:[["name","Personel adı","text",1],["position","Görevi","text"],["email","E-posta","email"]],
+payments:[["studentName","Öğrenci adı","text",1],["amount","Tutar (₺)","number"],["dueDate","Vade tarihi","date"],["status","Durum","select",0,"Ödendi,Bekliyor,Gecikti"]]
+};const fields=forms[id]||[];if(!fields.length)return;const path=paths[id];$("modalRoot").innerHTML=`<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h3>Yeni ${titles[id]}</h3><button class="btn ghost" onclick="closeModal()">✕</button></div><form id="createForm"><div class="form-grid">${fields.map(([key,label,type,wide,opts])=>`<div class="field ${type==="textarea"||wide?"wide":""}"><label>${label}</label>${type==="textarea"?`<textarea name="${key}" rows="3"></textarea>`:type==="select"?`<select name="${key}">${String(opts).split(",").map(o=>`<option>${o}</option>`).join("")}</select>`:`<input name="${key}" type="${type}" ${key==="file"?"accept='.pdf,image/*'":""} ${wide===1&&key!=="file"?"required":""}>`}</div>`).join("")}</div><div class="actions" style="justify-content:flex-end"><button type="button" class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn">Kaydet</button></div></form></div></div>`;
+$("createForm").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),data={createdAt:Date.now(),createdBy:currentUser.uid};for(const [k,v] of fd.entries())if(k!=="file")data[k]=v;if(id==="materials"&&fd.get("file")?.size){const f=fd.get("file"),r=storageRef(storage,`materials/${currentUser.uid}/${Date.now()}_${f.name}`);await uploadBytes(r,f);data.fileUrl=await getDownloadURL(r);data.fileName=f.name}if(id==="meetings"){data.requesterUid=currentUser.uid;data.status="Bekliyor"}try{await push(ref(db,path),data);closeModal();toast("Kayıt eklendi.");renderPage(id)}catch(err){toast(friendly(err))}}}
+window.closeModal=()=>$("modalRoot").innerHTML="";
+async function renderUsers(id){await renderList(id);if(profile.role==="institution"){$("pageBody").insertAdjacentHTML("afterbegin",`<div class="notice">Yeni hesaplar kayıt ekranından oluşturulur ve varsayılan olarak beklemede kalır. Aşağıdaki kullanıcı yönetimi için güvenli rol atama işlemi sunucu tarafında kurulmalıdır.</div>`)}}
+async function renderAttendance(){const body=$("pageBody");const records=itemsFrom(await readData("attendance"));body.innerHTML=`${profile.role==="institution"||profile.role==="teacher"?`<div class="card" style="margin-bottom:14px"><h3 class="section-title">Yoklama kaydı ekle</h3><form id="attForm" class="form-grid"><div class="field"><label>Öğrenci adı</label><input name="studentName" required></div><div class="field"><label>Tarih</label><input name="date" type="date" value="${dateNow()}" required></div><div class="field"><label>Durum</label><select name="status"><option>Geldi</option><option>Gelmedi</option><option>Geç kaldı</option><option>İzinli</option></select></div><div class="field"><label>Açıklama</label><input name="note"></div><div class="wide"><button class="btn">Yoklamayı kaydet</button></div></form></div>`:""}<div class="table-wrap"><table><thead><tr><th>Öğrenci</th><th>Tarih</th><th>Durum</th><th>Açıklama</th></tr></thead><tbody>${records.length?records.map(r=>`<tr><td>${esc(r.studentName)}</td><td>${niceDate(r.date)}</td><td><span class="pill ${r.status==="Geldi"?"green":r.status==="Gelmedi"?"red":""}">${esc(r.status)}</span></td><td>${esc(r.note)}</td></tr>`).join(""):`<tr><td colspan="4"><div class="empty">Yoklama kaydı bulunmuyor.</div></td></tr>`}</tbody></table></div>`;if($("attForm"))$("attForm").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.createdBy=currentUser.uid;d.createdAt=Date.now();try{await push(ref(db,"attendance"),d);toast("Yoklama kaydedildi.");renderAttendance()}catch(x){toast(friendly(x))}}}
+async function renderTutoring(){const body=$("pageBody"),items=itemsFrom(await readData("tutoring"));body.innerHTML=`<div class="card" style="margin-bottom:14px"><h3 class="section-title">Etüt talebi oluştur</h3><form id="tutorForm" class="form-grid"><div class="field"><label>Ders</label><input name="subject" required></div><div class="field"><label>Tercih edilen tarih</label><input name="date" type="date" min="${dateNow()}" required></div><div class="field"><label>Saat</label><input name="time" type="time"></div><div class="field"><label>Talep nedeni</label><input name="reason"></div><div class="wide"><button class="btn">Etüt talebi gönder</button></div></form></div><div class="table-wrap"><table><thead><tr><th>Ders</th><th>Tarih</th><th>Saat</th><th>Durum</th><th>Talep sahibi</th></tr></thead><tbody>${items.length?items.map(x=>`<tr><td>${esc(x.subject)}</td><td>${niceDate(x.date)}</td><td>${esc(x.time)}</td><td><span class="pill">${esc(x.status||"Bekliyor")}</span></td><td>${esc(x.requesterEmail||"")}</td></tr>`).join(""):`<tr><td colspan="5"><div class="empty">Henüz etüt talebi yok.</div></td></tr>`}</tbody></table></div>`;$("tutorForm").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));Object.assign(d,{status:"Bekliyor",requesterUid:currentUser.uid,requesterEmail:currentUser.email,createdAt:Date.now()});try{await push(ref(db,"tutoring"),d);toast("Etüt talebiniz gönderildi.");renderTutoring()}catch(x){toast(friendly(x))}}}
+async function renderMessages(){const body=$("pageBody");body.innerHTML=`<div class="card"><div class="notice">Mesajlaşma alanı kurum içi iletişim içindir. Üretim ortamında mesajların yalnızca konuşma katılımcılarına açılması için veritabanı kuralları ayrıca yapılandırılmalıdır.</div><div class="field"><label>Mesaj</label><textarea id="msgText" rows="3" placeholder="Mesajınızı yazın…"></textarea></div><button class="btn" id="sendMsg">Gönder</button></div><div id="messageList" style="margin-top:14px" class="card">Mesajlar yükleniyor…</div>`;$("sendMsg").onclick=async()=>{const message=$("msgText").value.trim();if(!message)return;try{await push(ref(db,"messages"),{message,uid:currentUser.uid,sender:profile.displayName||currentUser.email,createdAt:Date.now()});$("msgText").value="";toast("Mesaj gönderildi.")}catch(e){toast(friendly(e))}};const unsub=onValue(ref(db,"messages"),s=>{const rows=itemsFrom(s.val()).slice(-60).reverse();$("messageList").innerHTML=rows.length?rows.map(m=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(m.sender)}</b> <span class="muted small">${new Date(m.createdAt||Date.now()).toLocaleString("tr-TR")}</span><div>${esc(m.message)}</div></div>`).join(""):"Henüz mesaj yok."});liveUnsub.push(unsub)}
+async function renderProfile(){const body=$("pageBody");body.innerHTML=`<div class="card" style="max-width:650px"><h3 class="section-title">Profil bilgileri</h3><form id="profileForm"><div class="field"><label>Ad Soyad</label><input name="displayName" value="${esc(profile.displayName||"")}" required></div><div class="field"><label>E-posta</label><input value="${esc(currentUser.email)}" disabled></div><div class="field"><label>Profil fotoğrafı</label><input type="file" name="photo" accept="image/*"></div><button class="btn">Profili güncelle</button></form><div class="notice">Hesap rolü: ${roleLabel(profile.role)}. Rol değişiklikleri yalnızca güvenli kurum yönetimi üzerinden yapılmalıdır.</div></div>`;$("profileForm").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),name=fd.get("displayName");try{await updateProfile(currentUser,{displayName:name});const patch={displayName:name};const f=fd.get("photo");if(f?.size){const r=storageRef(storage,`profile_photos/${currentUser.uid}/${Date.now()}_${f.name}`);await uploadBytes(r,f);patch.photoURL=await getDownloadURL(r);await updateProfile(currentUser,{photoURL:patch.photoURL})}await update(ref(db,`users/${currentUser.uid}`),patch);Object.assign(profile,patch);openApp();toast("Profil güncellendi.")}catch(x){toast(friendly(x))}}}
+async function renderSettings(){const body=$("pageBody");body.innerHTML=`<div class="card"><h3 class="section-title">Kurum ayarları</h3><p class="muted">Kurum adı, iletişim bilgileri ve duyuru tercihleri bu alanda yönetilebilir. Bu sürümde temel modül arayüzü hazırdır; kuruma özel ayarlar için veritabanı alanları ve yönetici izinleri tanımlanmalıdır.</p><div class="notice">Yönetici yetkileri HTML içinden atanmaz. İlk yönetici için güvenli sunucu tarafı kurulum gerekir.</div></div>`}
+async function renderReports(){const body=$("pageBody");const [a,h,e,t]=await Promise.all(["attendance","homeworks","exams","tutoring"].map(readData));const count=x=>Object.keys(x).length;body.innerHTML=`<div class="grid">${[["Yoklama kaydı",count(a),"📍"],["Ödev",count(h),"📝"],["Sınav",count(e),"📊"],["Etüt",count(t),"🧑‍🏫"]].map(c=>`<div class="card stat"><div><div class="muted">${c[0]}</div><div class="number">${c[1]}</div></div><div class="bubble">${c[2]}</div></div>`).join("")}</div><div class="card" style="margin-top:15px"><h3 class="section-title">Gelişim değerlendirmesi</h3><p class="muted">Bu rapor alanı kayıt sayıları üzerinden temel özet sunar. Not ortalaması, öğrenci bazlı gelişim grafikleri ve PDF karne için sınav puanları ile öğrenci eşleştirmesi gerekir.</p></div>`}
+async function renderStudy(){const body=$("pageBody");const rows=itemsFrom(await readData("study_logs")).filter(x=>x.uid===currentUser.uid);body.innerHTML=`<div class="card"><h3 class="section-title">Çalışma süresi kaydet</h3><form id="studyForm" class="form-grid"><div class="field"><label>Ders</label><input name="subject" required></div><div class="field"><label>Süre (dakika)</label><input name="minutes" type="number" min="1" required></div><div class="field"><label>Tarih</label><input name="date" type="date" value="${dateNow()}"></div><div class="wide"><button class="btn">Kaydet</button></div></form></div><div class="card" style="margin-top:14px"><h3 class="section-title">Çalışma geçmişim</h3>${rows.length?rows.map(x=>`<p>${esc(x.subject)} · <b>${esc(x.minutes)} dk</b> · ${niceDate(x.date)}</p>`).join(""):"Henüz çalışma kaydı yok."}</div>`;$("studyForm").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));Object.assign(d,{uid:currentUser.uid,createdAt:Date.now()});try{await push(ref(db,"study_logs"),d);toast("Çalışma kaydedildi.");renderStudy()}catch(x){toast(friendly(x))}}}
+</script>
+</body>
+</html>
