@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etüt Rehberim</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--bg:#f3f6f4;--k:#fff;--y:#14261f;--a:#1f5c4a;--v:#ffd84d;--c:#cfd9d4}
+.koyu{--bg:#0f1c18;--k:#172a24;--y:#e8f1ed;--a:#2f7a63;--c:#2c443b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--y)}
+header{background:var(--a);color:#fff;padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:5px solid var(--v)}
+header b{font:700 22px Georgia,serif;margin-right:auto}
+#uyg{display:flex;flex-wrap:wrap;gap:16px;padding:16px}
+nav{flex:1 0 180px;max-height:80vh;overflow:auto}main{flex:999 1 280px;min-width:0}
+nav button{display:block;width:100%;text-align:left;background:none;color:var(--y);border:0}
+nav button.sec{background:var(--v);color:#14261f}
+input,select,textarea,button{font:inherit;padding:8px 10px;border:1px solid var(--c);border-radius:6px;background:var(--k);color:var(--y);max-width:100%}
+button{cursor:pointer;background:var(--a);color:#fff}
+form,.giris{display:grid;gap:8px;background:var(--k);padding:14px;border-radius:8px;margin-bottom:12px}
+.giris{max-width:380px;margin:30px auto}
+.satir{background:var(--k);border-left:4px solid var(--a);padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.satir button{margin:6px 6px 0 0;padding:3px 10px}
+a{color:inherit}[hidden]{display:none!important}
+@media print{header,nav,form,button{display:none!important}}
+</style></head><body>
+<header><b>Etüt Rehberim</b><span id="kim"></span><button id="tema">Tema</button><button id="cik" hidden>Çıkış</button></header>
+<div id="giris" class="giris" hidden>
+<input id="ad" placeholder="Ad soyad (kayıt için)"><input id="ep" type="email" placeholder="E-posta"><input id="sf" type="password" placeholder="Şifre">
+<label><input type="checkbox" id="kvkk"> KVKK aydınlatma metnini okudum</label>
+<button id="gir">Giriş yap</button><button id="kayit">Kayıt ol</button><button id="google">Google ile giriş</button><button id="unut">Şifremi unuttum</button></div>
+<div id="uyg" hidden><nav id="menu"></nav><main id="ic"></main></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import * as A from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import * as D from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const app=initializeApp({apiKey:"AIzaSyDdWCbU0VTmGD0SVwymP1OEMig88bstsM0",authDomain:"etutrehberim.firebaseapp.com",databaseURL:"https://etutrehberim-default-rtdb.firebaseio.com",projectId:"etutrehberim",appId:"1:165864996189:web:535ceb4fb9c0add017bcb4"});
+const auth=A.getAuth(app),db=D.getDatabase(app);
+const $=i=>document.getElementById(i);
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const oku=async p=>(await D.get(D.ref(db,p))).val()||{};
+const yaz=(p,v)=>D.set(D.ref(db,p),v),ekle=(p,v)=>D.push(D.ref(db,p),v),sil=p=>D.remove(D.ref(db,p));
+const hata=x=>alert("İşlem olmadı: "+(x.code||x.message));
+addEventListener("unhandledrejection",x=>hata(x.reason));
+let uid,ben,kisiler={},temizle=()=>{};
+const Y="yonetici",O="ogretmen",S="ogrenci",V="veli",personel=()=>ben.rol==Y||ben.rol==O;
+
+// [anahtar, başlık, tür, alanlar]
+// G: herkes okur, personel yazar. S: öğrenciye özel kayıt. O: öğrencinin kendi kaydı
+// R: talep. Y: yönetici. T: personel. P: ödeme. M: mesaj
+const M=[
+["duyuru","Duyurular","G","baslik,metin,sinif"],["odev","Sınıf ödevleri","G","ders,baslik,aciklama,sonTarih:date,sinif"],["kisisel","Kişisel ödevler","S","ders,baslik,aciklama,sonTarih:date"],
+["sinav","Sınav sonuçları","S","sinav,tarih:date,ders,dogru:number,yanlis:number,net:number"],["konu","Konu takibi","S","ders,konu,durum"],["program","Ders programı","G","sinif,gun,saat,ders,ogretmen"],
+["ders","Sınıf ve dersler","G","sinif,ders,ogretmen"],["mesaj","Mesajlar","M","metin"],["odeme","Ödemeler","P","aciklama,tutar:number,sonTarih:date,durum"],
+["yemek","Yemek menüsü","G","tarih:date,menu"],["servis","Servis takibi","G","guzergah,saat,sofor,telefon"],["materyal","Ders notları","G","ders,baslik,link:url,sinif"],["video","Video dersler","G","ders,baslik,link:url,sinif"],
+["etkinlik","Etkinlik takvimi","G","baslik,tarih:date,yer"],["deneme","Deneme takvimi","G","sinav,tarih:date,saat,sinif"],["toplanti","Veli toplantıları","G","tarih:date,saat,konu,sinif"],
+["sss","Sık sorulanlar","G","soru,cevap"],["rehber","Telefon rehberi","G","ad,gorev,telefon"],["kayip","Kayıp eşya","G","esya,yer,tarih:date"],["kitaplik","Kütüphane","G","kitap,yazar,durum"],["anket","Anketler","G","soru,secenekler"],
+["anketc","Anket cevapları","R","soru,cevabim"],["izin","İzin talepleri","R","baslangic:date,bitis:date,sebep"],["sikayet","Öneri ve şikayet","R","konu,metin"],["randevu","Rehberlik randevusu","R","tarih:date,saat,konu"],["soru","Soru sor","R","ders,soru"],
+["not","Öğretmen notları","S","tarih:date,degerlendirme"],["hedef","Hedeflerim","O","okul,bolum,hedefNet:number"],["calisma","Çalışma kaydı","O","tarih:date,ders,dakika:number"],["kitap","Okuduğum kitaplar","O","kitap,sayfa:number,tarih:date"],["plan","Çalışma planım","O","gun,ders,yapilacak"],["yanlis","Yanlış soru defteri","O","ders,konu,kaynak,aciklama"],
+["gider","Gider takibi","Y","aciklama,tutar:number,tarih:date"],["envanter","Envanter","Y","esya,adet:number,yer"],["aday","Aday öğrenciler","Y","ad,telefon,sinif,durum"],["pizin","Personel izinleri","Y","ad,baslangic:date,bitis:date"],
+["rnot","Rehberlik notları","T","ogrenci,tarih:date,not"],["defter","Ders defteri","T","tarih:date,sinif,ders,islenenKonu"]];
+
+const gorur=t=>t=="Y"?ben.rol==Y:t=="T"?personel():t=="P"?ben.rol!=O:t=="R"||t=="G"||ben.rol==Y||ben.rol!=O||"SOM".includes(t);
+const yazar=t=>t=="G"||t=="S"?personel():t=="O"?ben.rol==S:t=="P"||t=="Y"?ben.rol==Y:true;
+const ogrenciler=()=>Object.entries(kisiler).filter(([,k])=>k.rol==S);
+const secici=()=>`<select id="kimin">${ogrenciler().map(([i,k])=>`<option value="${i}">${e(k.ad)}</option>`).join("")}</select>`;
+
+function modul([m,baslik,t,alan]){
+ const kisili="SOPM".includes(t)&&ben.rol!=S&&ben.rol!=V;
+ $("ic").innerHTML=`<h2>${baslik}</h2>${kisili?secici():""}${yazar(t)?`<form id="f">${alan.split(",").map(a=>{const[n,tip]=a.split(":");return`<input name="${n}" type="${tip||"text"}" placeholder="${n}" aria-label="${n}" ${tip=="date"?"":""} ${n=="sinif"?"":"required"}>`}).join("")}<button>Kaydet</button></form>`:""}<input id="ara" placeholder="Ara"> <button id="csv">Excel'e aktar (CSV)</button> <button id="yazdir">Yazdır</button><div id="grafik"></div><div id="liste"></div>`;
+ let veri=[],kapat=()=>{};
+ const sahip=()=>kisili?$("kimin").value:ben.rol==V?ben.cocuk:uid;
+ const yol=()=>t=="G"||t=="Y"||t=="T"?`d/${t}/${m}`:`d/${t}/${m}/${sahip()}`;
+ const ciz=()=>{
+  const q=$("ara").value.toLocaleLowerCase("tr");
+  $("liste").innerHTML=veri.filter(([,v])=>JSON.stringify(v).toLocaleLowerCase("tr").includes(q)).map(([i,v,p])=>`<div class="satir">${Object.entries(v).filter(([k])=>k!="from").map(([k,x])=>`<div><b>${e(k)}:</b> ${k=="link"&&/^https?:\/\//.test(x)?`<a href="${e(x)}" target="_blank" rel="noopener">aç</a>`:e(x)}</div>`).join("")}
+  ${yazar(t)&&t!="M"?`<button data-sil="${p}/${i}">Sil</button>`:""}${t=="R"&&personel()?`<button data-cevap="${p}/${i}">Cevapla</button>`:""}${m=="odev"&&ben.rol==S?`<button data-bitti="${i}">Tamamlandı</button>`:""}${m=="odev"&&personel()?`<button data-kim="${i}">Kim yaptı?</button>`:""}</div>`).join("")||"<p>Henüz kayıt yok.</p>";
+  if(m=="sinav"&&veri.length>1){const n=veri.map(([,v])=>+v.net),mx=Math.max(...n,1);$("grafik").innerHTML=`<p>Net grafiği</p><svg viewBox="0 -5 300 110" width="100%"><polyline fill="none" stroke="#1f5c4a" stroke-width="3" points="${n.map((x,i)=>i*300/(n.length-1)+","+(100-x/mx*100)).join(" ")}"/></svg>`}
+ };
+ const dinle=()=>{kapat();if(t!="G"&&!sahip()){$("liste").textContent="Bağlı öğrenci yok.";return}
+  // Personel, taleplerde herkesin kaydını görür
+  const tum=t=="R"&&personel();
+  kapat=D.onValue(D.ref(db,tum?`d/R/${m}`:yol()),s=>{const x=s.val()||{};
+   veri=tum?Object.entries(x).flatMap(([u,l])=>Object.entries(l).map(([i,v])=>[i,{kisi:kisiler[u]?.ad||u,...v},`d/R/${m}/${u}`])):Object.entries(x).map(([i,v])=>[i,v,yol()]);
+   if(t=="G"&&!personel())veri=veri.filter(([,v])=>!v.sinif||v.sinif==(ben.sinif||""));
+   if(m=="sinav")veri.sort((a,b)=>a[1].tarih.localeCompare(b[1].tarih));ciz()},hata)};
+ temizle=()=>kapat();
+ if(kisili)$("kimin").onchange=dinle;
+ if($("f"))$("f").onsubmit=async v=>{v.preventDefault();const o=Object.fromEntries(new FormData(v.target));if(t=="M"){o.from=uid;o.gonderen=ben.ad}await ekle(yol(),o);v.target.reset()};
+ $("ara").oninput=ciz;$("yazdir").onclick=()=>print();
+ $("csv").onclick=()=>{const k=alan.split(",").map(a=>a.split(":")[0]),h=x=>{x=String(x??"");if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[k,...veri.map(([,v])=>k.map(n=>v[n]))].map(r=>r.map(h).join(";")).join("\n")],{type:"text/csv"}));a.download=m+".csv";a.click()};
+ $("liste").onclick=async v=>{const d=v.target.dataset;
+  if(d.sil&&confirm("Silinsin mi?"))await sil(d.sil);
+  if(d.cevap){const c=prompt("Cevabın:");if(c)await D.update(D.ref(db,d.cevap),{yanit:c})}
+  if(d.bitti){await yaz(`d/O/bitti/${uid}/${d.bitti}`,true);v.target.textContent="Yapıldı ✓"}
+  if(d.kim){const x=await oku("d/O/bitti");alert(ogrenciler().filter(([i])=>x[i]?.[d.kim]).map(([,k])=>k.ad).join(", ")||"Henüz kimse")}
+  if(m=="odev"&&ben.rol==V&&!d.sil)return};
+ dinle();
+ if(m=="odev"&&ben.rol==V)oku("d/O/bitti/"+ben.cocuk).then(x=>$("grafik").textContent="Çocuğunuzun tamamladığı ödev sayısı: "+Object.keys(x).length);
+}
+
+async function yoklama(){
+ if(!personel()){const x=await oku("d/S/yoklama/"+(ben.rol==V?ben.cocuk:uid));$("ic").innerHTML="<h2>Yoklama geçmişi</h2>"+Object.entries(x).reverse().map(([t,v])=>`<div class="satir">${e(t)}: ${e(v.durum)}</div>`).join("");return}
+ const bugun=new Date().toLocaleDateString("sv");
+ $("ic").innerHTML=`<h2>Yoklama</h2><input id="t" type="date" value="${bugun}"> <button id="qr">QR okut</button><div id="kam"></div>`+ogrenciler().map(([i,k])=>`<div class="satir">${e(k.ad)} ${e(k.sinif)} <select data-u="${i}"><option value="">Seç</option><option>geldi</option><option>gelmedi</option><option>gec</option></select></div>`).join("");
+ const kaydet=(u,d)=>yaz(`d/S/yoklama/${u}/${$("t").value}`,{durum:d});
+ const doldur=async()=>{for(const s of $("ic").querySelectorAll("[data-u]"))s.value=(await oku(`d/S/yoklama/${s.dataset.u}/${$("t").value}`)).durum||""};
+ $("t").onchange=doldur;doldur();
+ $("ic").querySelectorAll("[data-u]").forEach(s=>s.onchange=()=>s.value&&kaydet(s.dataset.u,s.value));
+ $("qr").onclick=()=>{const c=new Html5Qrcode("kam");temizle=()=>c.isScanning&&c.stop();let son;c.start({facingMode:"environment"},{fps:5,qrbox:220},async u=>{if(u!=son&&kisiler[u]?.rol==S){son=u;await kaydet(u,"geldi");doldur();alert(kisiler[u].ad+" geldi")}}).catch(hata)};
+}
+
+function etut(){
+ $("ic").innerHTML=`<h2>Etüt randevuları</h2>${personel()?`<form id="f"><input name="ders" placeholder="Ders" required><input name="tarih" type="date" required><input name="saat" type="time" required><input name="kontenjan" type="number" min="1" placeholder="Kontenjan" required><button>Etüt aç</button></form>`:""}<div id="liste"></div>`;
+ let slot={},al={};
+ const ben2=ben.rol==V?ben.cocuk:uid;
+ const ciz=()=>$("liste").innerHTML=Object.entries(slot).map(([i,s])=>{const l=Object.keys(al[i]||{});return`<div class="satir">${e(s.ders)}, ${e(s.tarih)} ${e(s.saat)} (${l.length}/${e(s.kontenjan)})<div>${personel()?l.map(u=>e(kisiler[u]?.ad)).join(", "):l.includes(ben2)?"Randevu alındı":""}</div>${ben.rol==S?(l.includes(uid)?`<button data-iptal="${i}">İptal et</button>`:l.length<s.kontenjan?`<button data-al="${i}">Etüt al</button>`:"Dolu"):""}</div>`}).join("")||"<p>Açık etüt yok.</p>";
+ const a=D.onValue(D.ref(db,"d/G/etut"),s=>{slot=s.val()||{};ciz()}),b=D.onValue(D.ref(db,"randevular"),s=>{al=s.val()||{};ciz()});
+ temizle=()=>{a();b()};
+ if($("f"))$("f").onsubmit=async v=>{v.preventDefault();await ekle("d/G/etut",Object.fromEntries(new FormData(v.target)));v.target.reset()};
+ $("liste").onclick=async v=>{const{al:x,iptal:y}=v.target.dataset;if(x)await yaz(`randevular/${x}/${uid}`,true);if(y)await sil(`randevular/${y}/${uid}`)};
+}
+
+function kullanici(){
+ $("ic").innerHTML="<h2>Kullanıcılar</h2><p>Veliyi bağlamak için öğrenciyi seçip kaydet.</p>"+Object.entries(kisiler).map(([i,k])=>`<form data-u="${i}"><b>${e(k.ad)} (${e(k.email)})</b><select name="rol">${["bekliyor",S,V,O,Y].map(r=>`<option ${r==k.rol?"selected":""}>${r}</option>`).join("")}</select><input name="sinif" placeholder="Sınıf" value="${e(k.sinif)}"><select name="cocuk"><option value="">Veliyse çocuğu</option>${ogrenciler().map(([u,o])=>`<option value="${u}" ${u==k.cocuk?"selected":""}>${e(o.ad)}</option>`).join("")}</select><label><input type="checkbox" name="onay" ${k.onay?"checked":""}> Onaylı</label><button>Kaydet</button></form>`).join("");
+ $("ic").querySelectorAll("form").forEach(f=>f.onsubmit=async v=>{v.preventDefault();const o=Object.fromEntries(new FormData(f));o.onay=!!o.onay;await D.update(D.ref(db,"users/"+f.dataset.u),o);kisiler=await oku("users");kullanici()});
+}
+
+function pomodoro(){
+ $("ic").innerHTML=`<h2>Pomodoro</h2><h1 id="s">25:00</h1><button id="b">Başlat</button>`;
+ let z;temizle=()=>clearInterval(z);
+ $("b").onclick=()=>{clearInterval(z);const son=Date.now()+15e5;z=setInterval(()=>{const k=Math.max(0,Math.ceil((son-Date.now())/1000));$("s").textContent=Math.floor(k/60)+":"+String(k%60).padStart(2,"0");if(!k){clearInterval(z);alert("Mola zamanı!")}},500)};
+}
+function sayac(){
+ $("ic").innerHTML=`<h2>Sınava geri sayım</h2><input type="date" id="t"><h1 id="s"></h1>`;
+ const h=()=>{if($("t").value)$("s").textContent=Math.ceil((new Date($("t").value+"T00:00")-Date.now())/864e5)+" gün kaldı";localStorage.sinavT=$("t").value};
+ $("t").value=localStorage.sinavT||"";$("t").onchange=h;h();
+}
+
+function menu(){
+ const l=[["Yoklama",yoklama],["Etüt",etut],...M.filter(x=>gorur(x[2])).map(x=>[x[1],()=>modul(x)]),["Pomodoro",pomodoro],["Geri sayım",sayac]];
+ if(ben.rol==Y)l.unshift(["Kullanıcılar",kullanici]);
+ if(ben.rol==S)l.push(["QR kodum",()=>{$("ic").innerHTML='<h2>QR kodum</h2><div id="q" style="background:#fff;padding:12px;width:max-content"></div>';new QRCode($("q"),uid)}]);
+ $("menu").innerHTML="";
+ l.forEach(([ad,f])=>{const b=document.createElement("button");b.textContent=ad;b.onclick=()=>{temizle();temizle=()=>{};$("menu").querySelector(".sec")?.classList.remove("sec");b.className="sec";f()};$("menu").append(b)});
+ $("menu").firstChild.click();
+}
+
+A.onAuthStateChanged(auth,async u=>{
+ temizle();$("giris").hidden=!!u;$("cik").hidden=!u;$("uyg").hidden=true;$("kim").textContent="";
+ if(!u)return;uid=u.uid;
+ ben=await oku("users/"+uid);
+ if(!ben.rol){await new Promise(r=>setTimeout(r,1500));ben=await oku("users/"+uid)}
+ if(!ben.rol){ben={ad:u.displayName||$("ad").value||u.email,email:u.email,rol:"bekliyor",onay:false};await yaz("users/"+uid,ben)}
+ $("kim").textContent=ben.ad;
+ if(!ben.onay){$("uyg").hidden=false;$("menu").innerHTML="";$("ic").textContent="Hesabın yönetici onayı bekliyor. Onaydan sonra sayfayı yenile.";return}
+ kisiler=personel()?await oku("users"):{};$("uyg").hidden=false;menu();
+});
+const dene=f=>()=>f().catch(hata),izin=()=>{if(!$("kvkk").checked)throw{message:"KVKK kutusunu işaretle"}};
+$("gir").onclick=dene(()=>A.signInWithEmailAndPassword(auth,$("ep").value,$("sf").value));
+$("kayit").onclick=dene(async()=>{izin();await A.createUserWithEmailAndPassword(auth,$("ep").value,$("sf").value)});
+$("google").onclick=dene(async()=>{izin();await A.signInWithPopup(auth,new A.GoogleAuthProvider())});
+$("unut").onclick=dene(async()=>{await A.sendPasswordResetEmail(auth,$("ep").value);alert("E-postanı kontrol et")});
+$("cik").onclick=()=>A.signOut(auth).then(()=>location.reload());
+$("tema").onclick=()=>{localStorage.koyu=document.body.classList.toggle("koyu")?1:""};
+if(localStorage.koyu)document.body.classList.add("koyu");
+</script></body></html>
