@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etüt Rehberim</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .logo h1 { margin: 0; color: #1e3a8a; font-size: 26px; }
+    .logo p { margin: 6px 0 0; color: #6b7280; font-size: 14px; }
+    .tabs {
+      display: flex;
+      background: #f3f4f6;
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #6b7280;
+    }
+    .tab.active { background: #fff; color: #1e3a8a; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #2563eb; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background: #2563eb; color: #fff; margin-bottom: 12px; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-google {
+      background: #fff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-google:hover { background: #f9fafb; }
+    .btn-danger { background: #ef4444; color: #fff; margin-top: 16px; }
+    .divider {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 12px;
+      margin: 14px 0;
+    }
+    .msg {
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .msg.error { display: block; background: #fee2e2; color: #b91c1c; }
+    .msg.success { display: block; background: #dcfce7; color: #15803d; }
+    .hidden { display: none; }
+    .role-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .menu-item {
+      background: #f3f4f6;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GİRİŞ / KAYIT EKRANI -->
+  <div class="card" id="authCard">
+    <div class="logo">
+      <h1>Etüt Rehberim</h1>
+      <p>Ders, ödev ve etüt takibinde senin rehberin.</p>
+    </div>
+
+    <div id="statusMsg" class="msg"></div>
+
+    <div class="tabs">
+      <div class="tab active" id="tabLogin" onclick="switchTab('login')">Giriş Yap</div>
+      <div class="tab" id="tabRegister" onclick="switchTab('register')">Kayıt Ol</div>
+    </div>
+
+    <!-- Kayıt olurken gösterilen ekstra alanlar -->
+    <div id="registerFields" class="hidden">
+      <label>Ad Soyad</label>
+      <input type="text" id="fullName" placeholder="Örn: Ahmet Yılmaz" />
+
+      <label>Rol Seçin</label>
+      <select id="userRole">
+        <option value="ogrenci">Öğrenci</option>
+        <option value="veli">Veli</option>
+        <option value="ogretmen">Öğretmen</option>
+      </select>
+    </div>
+
+    <label>E-posta (Gmail vb.)</label>
+    <input type="email" id="email" placeholder="ornek@gmail.com" />
+
+    <label>Şifre</label>
+    <input type="password" id="password" placeholder="En az 6 karakter" />
+
+    <button class="btn-primary" id="submitBtn" onclick="handleEmailAuth()">Giriş Yap</button>
+
+    <div class="divider">veya</div>
+
+    <button class="btn-google" onclick="handleGoogleAuth()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="Google">
+      Google ile Devam Et
+    </button>
+  </div>
+
+  <!-- GİRİŞ SONRASI PANEL (TEST EKRANI) -->
+  <div class="card hidden" id="dashboardCard">
+    <div class="logo">
+      <h1 id="welcomeTitle">Hoş geldin!</h1>
+      <p id="userEmail"></p>
+      <span class="role-badge" id="userRoleBadge">ROL</span>
+    </div>
+
+    <div class="menu-grid" id="roleMenu"></div>
+
+    <button class="btn-danger" onclick="handleLogout()">Çıkış Yap</button>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDdWCbU0VTmGD0SVwymP1OEMig88bstsM0",
+      authDomain: "etutrehberim.firebaseapp.com",
+      databaseURL: "https://etutrehberim-default-rtdb.firebaseio.com",
+      projectId: "etutrehberim",
+      storageBucket: "etutrehberim.firebasestorage.app",
+      messagingSenderId: "165864996189",
+      appId: "1:165864996189:web:535ceb4fb9c0add017bcb4",
+      measurementId: "G-0XV178BMK0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let currentMode = 'login';
+
+    window.switchTab = (mode) => {
+      currentMode = mode;
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('registerFields').classList.toggle('hidden', mode === 'login');
+      document.getElementById('submitBtn').innerText = mode === 'login' ? 'Giriş Yap' : 'Kayıt Ol';
+      showMsg('', '');
+    };
+
+    function showMsg(text, type) {
+      const el = document.getElementById('statusMsg');
+      el.innerText = text;
+      el.className = type ? `msg ${type}` : 'msg';
+    }
+
+    // E-posta ile Giriş / Kayıt
+    window.handleEmailAuth = async () => {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!email || !password) {
+        return showMsg('Lütfen e-posta ve şifre alanlarını doldurun.', 'error');
+      }
+
+      try {
+        if (currentMode === 'login') {
+          await signInWithEmailAndPassword(auth, email, password);
+        } else {
+          const fullName = document.getElementById('fullName').value.trim();
+          const role = document.getElementById('userRole').value;
+          if (!fullName) return showMsg('Lütfen ad soyad girin.', 'error');
+
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await setDoc(doc(db, 'users', cred.user.uid), {
+            adSoyad: fullName,
+            email: email,
+            rol: role,
+            olusturmaTarihi: new Date().toISOString()
+          });
+        }
+      } catch (err) {
+        showMsg('Hata: ' + err.message, 'error');
+      }
+    };
+
+    // Google ile Giriş
+    window.handleGoogleAuth = async () => {
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const userRef = doc(db, 'users', result.user.uid);
+        const snap = await getDoc(userRef);
+
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            adSoyad: result.user.displayName || 'Kullanıcı',
+            email: result.user.email,
+            rol: 'ogrenci', // İlk girişte varsayılan rol
+            olusturmaTarihi: new Date().toISOString()
+          });
+        }
+      } catch (err) {
+        showMsg('Google giriş hatası: ' + err.message, 'error');
+      }
+    };
+
+    window.handleLogout = async () => {
+      await signOut(auth);
+    };
+
+    // Oturum durumunu takip et ve ekrana yönlendir
+    onAuthStateChanged(auth, async (user) => {
+      const authCard = document.getElementById('authCard');
+      const dashCard = document.getElementById('dashboardCard');
+
+      if (!user) {
+        authCard.classList.remove('hidden');
+        dashCard.classList.add('hidden');
+        return;
+      }
+
+      authCard.classList.add('hidden');
+      dashCard.classList.remove('hidden');
+
+      let userData = { adSoyad: user.displayName || 'Kullanıcı', rol: 'ogrenci' };
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) userData = snap.data();
+      } catch (e) {
+        console.warn('Firestore okuma uyarısı:', e);
+      }
+
+      document.getElementById('welcomeTitle').innerText = `Hoş geldin, ${userData.adSoyad}`;
+      document.getElementById('userEmail').innerText = user.email;
+      document.getElementById('userRoleBadge').innerText = userData.rol;
+
+      const menuMap = {
+        ogretmen: ['Yoklama Al', 'Ödev Ver', 'Etüt Saati Aç', 'Deneme Gir', 'Duyuru Paylaş'],
+        ogrenci: ['Ödevlerim', 'Etüt Al', 'Yoklama Durumum', 'Deneme Netlerim', 'Duyurular'],
+        veli: ['Yoklama Takibi', 'Ödev Durumu', 'Etüt Randevuları', 'Sınav Sonuçları', 'Duyurular']
+      };
+
+      const items = menuMap[userData.rol] || menuMap.ogrenci;
+      document.getElementById('roleMenu').innerHTML = items
+        .map(item => `<div class="menu-item">${item}</div>`)
+        .join('');
+    });
+  </script>
+</body>
+</html>
